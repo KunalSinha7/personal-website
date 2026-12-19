@@ -18,8 +18,8 @@ describe('HomePage', () => {
         name: /Hi, I’m Kunal\. I’m a software developer, tech enthusiast, and team lead at CarGurus\./i,
       })
     ).toBeInTheDocument();
-    expect(screen.getByText(/team of eight engineers/i)).toBeInTheDocument();
-    expect(screen.getByText(/International Dealer Growth/i)).toBeInTheDocument();
+    expect(screen.getByText(/full stack team of eight engineers/i)).toBeInTheDocument();
+    expect(screen.getByText(/International Dealer Products/i)).toBeInTheDocument();
     expect(screen.getByText(/Purdue Hackers/i)).toBeInTheDocument();
     expect(screen.getByText(/my partner Lydia/i)).toBeInTheDocument();
     expect(screen.getByText(/#HALAMADRID/i)).toBeInTheDocument();

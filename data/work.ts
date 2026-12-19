@@ -37,7 +37,7 @@ export const WORK_EXPERIENCE: readonly WorkCompany[] = [
         dates: 'Jun 2025 — Present',
         current: true,
         bullets: [
-          'Leading a full stack team of 8 engineers consisting of engineers from Prinicpal/Staff level to Entry level',
+          'Leading a full stack team of 8 engineers consisting of engineers from Principal/Staff level to Entry level',
           'Pioneered the development of the first Dealer facing Agentic application for performance metrics at CarGurus.',
           'Led the development of dealer facing email modernization through adoption of AWS SES and React Email',
           'Led optimization of the Canada Digital Deal Funnel to improve lead quality and conversion metrics.',

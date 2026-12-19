@@ -74,9 +74,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
             alt=""
             fill
             sizes="100vw"
+            quality={55}
             placeholder="blur"
             className="scale-[1.03] object-cover object-center opacity-50 blur-[2px]"
-            preload
           />
           <div className="a11y-stadium-scrim absolute inset-0" />
         </div>

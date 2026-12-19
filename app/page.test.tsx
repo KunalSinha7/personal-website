@@ -81,6 +81,27 @@ describe('HomePage', () => {
     expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('mounts only the initial solo portrait on first render and lazily mounts others on demand', () => {
+    render(<HomePage />);
+
+    const panel = screen.getByRole('tabpanel');
+    expect(panel.querySelectorAll('img')).toHaveLength(1);
+    expect(
+      screen.getByAltText(/Kunal Sinha smiling outdoors in Granada, Spain/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByAltText(/Kunal Sinha in the Arashiyama Bamboo Grove in Kyoto/i)
+    ).not.toBeInTheDocument();
+
+    const tabs = screen.getAllByRole('tab');
+    fireEvent.click(tabs[3]);
+
+    expect(panel.querySelectorAll('img')).toHaveLength(2);
+    expect(
+      screen.getByAltText(/Kunal Sinha in the Arashiyama Bamboo Grove in Kyoto/i)
+    ).toBeInTheDocument();
+  });
+
   it('frames gallery-santorini rightward so both Kunal and Lydia remain uncropped in 4:5', () => {
     const santorini = GALLERY_PHOTOS.find((photo) => photo.id === 'gallery-santorini');
     expect(santorini?.objectPosition).toBe('object-[76%_24%]');

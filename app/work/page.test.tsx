@@ -32,7 +32,19 @@ describe('WorkPage', () => {
     expect(screen.getByText('Jacksonville, FL')).toBeInTheDocument();
 
     expect(
-      screen.getByText(/Leading a team of 8 engineers, hiring, and mentoring\./i)
+      screen.getByText(
+        /Leading a full stack team of 8 engineers consisting of engineers from Principal\/Staff level to Entry level/i
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Pioneered the development of the first Dealer facing Agentic application for performance metrics at CarGurus\./i
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Led the development of dealer facing email modernization through adoption of AWS SES and React Email/i
+      )
     ).toBeInTheDocument();
     expect(screen.getByText('Recognition')).toBeInTheDocument();
     expect(screen.getByText('CarGurus "We are collaborative" Award')).toBeInTheDocument();

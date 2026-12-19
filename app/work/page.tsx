@@ -5,6 +5,9 @@ import { WORK_EXPERIENCE } from '@/data/work';
 export const metadata: Metadata = {
   title: 'Work Experience',
   description: 'Career timeline and engineering experience of Kunal Sinha.',
+  alternates: {
+    canonical: '/work',
+  },
 };
 
 export default function WorkPage() {

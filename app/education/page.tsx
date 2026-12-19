@@ -5,6 +5,9 @@ import { CS_COURSES, EDUCATION_INFO, OTHER_COURSES } from '@/data/education';
 export const metadata: Metadata = {
   title: 'Education',
   description: 'Purdue University Computer Science degree, campus involvement, and coursework.',
+  alternates: {
+    canonical: '/education',
+  },
 };
 
 export default function EducationPage() {

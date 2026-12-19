@@ -38,6 +38,7 @@ export function HomeGallery({ photos }: HomeGalleryProps) {
                   alt={photo.alt}
                   fill
                   sizes="(max-width: 640px) 50vw, 25vw"
+                  placeholder="blur"
                   className={cn(
                     'object-cover transition-transform duration-500 group-hover:scale-[1.03]',
                     photo.objectPosition

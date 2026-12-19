@@ -93,6 +93,7 @@ export function SoloPortraitRotator({ photos }: SoloPortraitRotatorProps) {
                   alt={photo.alt}
                   fill
                   sizes="(max-width: 768px) 100vw, 340px"
+                  placeholder="blur"
                   preload={index === 0}
                   fetchPriority={index === 0 ? 'high' : undefined}
                   className={cn(

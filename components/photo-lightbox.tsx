@@ -30,6 +30,7 @@ export function PhotoLightbox({ photo, onOpenChange }: PhotoLightboxProps) {
               alt={photo.alt}
               fill
               sizes="(max-width: 768px) 95vw, 896px"
+              placeholder="blur"
               className="object-contain"
             />
           </div>

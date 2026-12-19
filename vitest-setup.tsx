@@ -1,12 +1,16 @@
 import '@testing-library/jest-dom/vitest';
+import type { StaticImageData } from 'next/image';
 import type { AnchorHTMLAttributes, ImgHTMLAttributes, ReactNode } from 'react';
 import { vi } from 'vitest';
 
-interface MockImageProps extends ImgHTMLAttributes<HTMLImageElement> {
+interface MockImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> {
+  src: string | StaticImageData;
   fill?: boolean;
   priority?: boolean;
   preload?: boolean;
   sizes?: string;
+  placeholder?: string;
+  blurDataURL?: string;
 }
 
 interface MockLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -17,14 +21,18 @@ interface MockLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 vi.mock('next/image', () => ({
   __esModule: true,
   default: ({
+    src,
     fill: _fill,
     priority: _priority,
     preload: _preload,
     sizes: _sizes,
+    placeholder: _placeholder,
+    blurDataURL: _blurDataURL,
     alt = '',
     ...props
   }: MockImageProps) => {
-    return <img alt={alt} {...props} />;
+    const resolvedSrc = typeof src === 'string' ? src : src.src;
+    return <img src={resolvedSrc} alt={alt} {...props} />;
   },
 }));
 

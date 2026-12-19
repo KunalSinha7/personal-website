@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FileText } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { RESUME_URL, SOCIAL_PROFILES, type SocialProfile } from '@/lib/site';
 
 interface SocialLink {
   readonly name: string;
@@ -32,13 +33,21 @@ function TwitterIcon() {
   );
 }
 
+const PROFILE_ICONS: Record<SocialProfile['name'], ReactNode> = {
+  GitHub: <GitHubIcon />,
+  LinkedIn: <LinkedInIcon />,
+  Twitter: <TwitterIcon />,
+};
+
 const SOCIAL_LINKS: readonly SocialLink[] = [
-  { name: 'GitHub', href: 'https://github.com/KunalSinha7/', icon: <GitHubIcon /> },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/kunalsinha98/', icon: <LinkedInIcon /> },
-  { name: 'Twitter', href: 'https://twitter.com/sinhaRMA', icon: <TwitterIcon /> },
+  ...SOCIAL_PROFILES.map((profile) => ({
+    name: profile.name,
+    href: profile.href,
+    icon: PROFILE_ICONS[profile.name],
+  })),
   {
     name: 'Resume',
-    href: 'https://drive.google.com/open?id=1Ug2UJG2EeNNkOuP84khJy2Krdp5IG_hv',
+    href: RESUME_URL,
     icon: <FileText className="h-4 w-4" aria-hidden="true" />,
   },
 ];

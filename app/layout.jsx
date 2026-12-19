@@ -1,6 +1,13 @@
+import { Inter } from 'next/font/google';
 import Image from 'next/image';
 import '../styles/globals.css';
 import { Footer } from '../components/footer';
+
+const inter = Inter({
+    subsets: ['latin'],
+    display: 'swap',
+    variable: '--font-inter'
+});
 
 export const metadata = {
     title: {
@@ -12,7 +19,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="en">
+        <html lang="en" className={inter.variable}>
             <head>
                 <link rel="icon" href="/favicon.svg" sizes="any" />
             </head>
@@ -24,7 +31,7 @@ export default function RootLayout({ children }) {
                         alt="Background"
                         fill
                         className="object-cover opacity-70 blur-sm scale-110"
-                        priority
+                        preload
                     />
                     <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-900/50 to-slate-950/90" />
                 </div>

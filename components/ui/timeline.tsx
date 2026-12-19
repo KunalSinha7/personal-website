@@ -1,15 +1,23 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
+export interface TimelineProps extends React.OlHTMLAttributes<HTMLOListElement> {
+  showConnector?: boolean;
+}
+
 function Timeline({
   className,
+  children,
+  showConnector = true,
   ...props
-}: React.OlHTMLAttributes<HTMLOListElement>) {
+}: TimelineProps) {
   return (
-    <ol
-      className={cn('relative pl-6 space-y-7', className)}
-      {...props}
-    />
+    <div className={cn('relative', className)}>
+      {showConnector ? <TimelineConnector /> : null}
+      <ol className="relative space-y-7 pl-6" {...props}>
+        {children}
+      </ol>
+    </div>
   );
 }
 

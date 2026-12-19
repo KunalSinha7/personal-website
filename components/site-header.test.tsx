@@ -30,4 +30,18 @@ describe('SiteHeader', () => {
     expect(screen.getByRole('link', { name: /01 Home/i })).not.toHaveAttribute('aria-current');
     expect(screen.getByRole('link', { name: /03 Education/i })).not.toHaveAttribute('aria-current');
   });
+
+  it('prevents wrapping on narrow mobile viewports with whitespace-nowrap and sm-only numeric prefixes', () => {
+    render(<SiteHeader />);
+
+    const brand = screen.getByRole('link', { name: /Kunal Sinha/i });
+    const homeLink = screen.getByRole('link', { name: /Home/i });
+    expect(brand.className).toMatch(/whitespace-nowrap/);
+    expect(homeLink.className).toMatch(/whitespace-nowrap/);
+
+    const prefix = homeLink.querySelector('span');
+    expect(prefix).toHaveTextContent('01');
+    expect(prefix?.className).toMatch(/hidden/);
+    expect(prefix?.className).toMatch(/sm:inline/);
+  });
 });

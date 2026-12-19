@@ -81,6 +81,6 @@ export const GALLERY_PHOTOS: readonly PhotoItem[] = [
     alt: 'Kunal and Lydia at golden hour in Santorini, Greece',
     location: 'Santorini, Greece',
     caption: 'Late afternoon over the caldera',
-    objectPosition: 'object-[50%_24%]',
+    objectPosition: 'object-[76%_24%]',
   },
 ];

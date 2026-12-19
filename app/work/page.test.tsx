@@ -59,4 +59,15 @@ describe('WorkPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'CarGurus' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Cerner Corporation' })).toBeInTheDocument();
   });
+
+  it('renders valid HTML timeline lists with only li elements as direct children of ol', () => {
+    const { container } = render(<WorkPage />);
+    const lists = container.querySelectorAll('ol');
+    expect(lists.length).toBeGreaterThan(0);
+
+    lists.forEach((list) => {
+      const childTags = Array.from(list.children).map((el) => el.tagName);
+      expect(childTags.every((tag) => tag === 'LI')).toBe(true);
+    });
+  });
 });

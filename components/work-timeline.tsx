@@ -4,7 +4,6 @@ import { Award } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Timeline,
-  TimelineConnector,
   TimelineContent,
   TimelineDot,
   TimelineItem,
@@ -32,7 +31,6 @@ function CompanyTimelineList({ companies }: { readonly companies: readonly WorkC
           </div>
 
           <Timeline className="md:col-span-9">
-            <TimelineConnector />
             {company.roles.map((role) => (
               <TimelineItem key={role.id}>
                 <TimelineDot active={role.current} />

@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { GALLERY_PHOTOS } from '@/data/photos';
 import HomePage from './page';
 
 describe('HomePage', () => {
@@ -54,6 +55,35 @@ describe('HomePage', () => {
     fireEvent.click(tabs[2]);
     expect(tabs[2]).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText('Boston Harbor')).toBeInTheDocument();
+  });
+
+  it('provides accessible 24px+ touch targets, tabpanel linkage, and arrow-key navigation on solo portrait tabs', () => {
+    render(<HomePage />);
+
+    const tabs = screen.getAllByRole('tab');
+    const panel = screen.getByRole('tabpanel');
+    expect(panel).toHaveAttribute('id', 'solo-portrait-panel');
+    expect(tabs[0]).toHaveAttribute('aria-controls', 'solo-portrait-panel');
+    expect(tabs[0]).toHaveAttribute('tabindex', '0');
+    expect(tabs[1]).toHaveAttribute('tabindex', '-1');
+    expect(tabs[0].className).toMatch(/h-6/);
+    expect(tabs[0].className).toMatch(/min-w-6/);
+
+    fireEvent.keyDown(tabs[0], { key: 'ArrowRight' });
+    expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
+    expect(tabs[1]).toHaveAttribute('tabindex', '0');
+    expect(screen.getByRole('button', { name: 'Open portrait: Tokyo, Japan' })).toBeInTheDocument();
+
+    fireEvent.keyDown(tabs[1], { key: 'End' });
+    expect(tabs[4]).toHaveAttribute('aria-selected', 'true');
+
+    fireEvent.keyDown(tabs[4], { key: 'Home' });
+    expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('frames gallery-santorini rightward so both Kunal and Lydia remain uncropped in 4:5', () => {
+    const santorini = GALLERY_PHOTOS.find((photo) => photo.id === 'gallery-santorini');
+    expect(santorini?.objectPosition).toBe('object-[76%_24%]');
   });
 
   it('renders the 4-frame contact sheet with Lydia and opens/closes the lightbox dialog', () => {

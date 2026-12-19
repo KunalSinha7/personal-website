@@ -6,9 +6,9 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
-    setupFiles: ['./vitest-setup.jsx'],
+    setupFiles: ['./vitest-setup.tsx'],
     globals: true,
-    exclude: ['**/node_modules/**', '**/tests/**', '**/dist/**'],
+    exclude: ['**/node_modules/**', '**/tests/**', '**/dist/**', '**/.superpowers/**'],
   },
   resolve: {
     alias: {

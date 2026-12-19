@@ -1,64 +1,46 @@
 # Kunal Sinha's Personal Website
 
-A high-performance, minimalist personal portfolio built using the latest web technologies. This project serves as a professional showcase of work experience and education, optimized for speed, SEO, and developer experience.
+A minimalist personal portfolio built with Next.js, TypeScript, Tailwind CSS v4, and shadcn/ui over a UEFA Champions League stadium backdrop.
 
-## 🚀 Tech Stack
+## Tech Stack
 
-- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
-- **Library:** [React 19](https://react.dev/) (utilizing the new **React Compiler**)
-- **Styling:** [Tailwind CSS 4](https://tailwindcss.com/) (CSS-first configuration)
-- **Content:** [MDX](https://mdxjs.com/) for structured pages (`/work`, `/education`)
-- **Icons:** [FontAwesome 7](https://fontawesome.com/)
-- **Deployment:** [Netlify](https://www.netlify.com/) (configured with Netlify Core Primitives)
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router, React 19, React Compiler)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling & UI:** [Tailwind CSS 4](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) (Radix UI primitives + owned `Timeline` component)
+- **Icons:** [Lucide](https://lucide.dev/) + inline brand SVGs
+- **Testing:** [Vitest](https://vitest.dev/) + Testing Library (unit) and [Playwright](https://playwright.dev/) (E2E)
+- **Deployment:** [Netlify](https://www.netlify.com/)
 
-## 📂 Project Structure
+## Project Structure
 
-- `app/`: Core application routes and metadata.
-  - `page.jsx`: Hero/Home page.
-  - `work/page.mdx`: Professional history.
-  - `education/page.mdx`: Academic background.
-  - `layout.jsx`: Root layout with global background and metadata.
-- `components/`: Shared React components (e.g., `Footer`).
-- `styles/`: Global styles and Tailwind `@theme` configuration in `globals.css`.
-- `public/`: Static assets including optimized WebP backgrounds and SVG icons.
+- `app/`: App Router pages, layout, and unit tests (`layout.tsx`, `page.tsx`, `work/page.tsx`, `education/page.tsx`).
+- `components/`: Shared UI (`site-header.tsx`, `footer.tsx`, `solo-portrait-rotator.tsx`, `home-gallery.tsx`, `photo-lightbox.tsx`, `work-timeline.tsx`, `coursework-accordion.tsx`) and shadcn/ui primitives under `components/ui/`.
+- `data/`: Typed content modules (`work.ts`, `education.ts`, `photos.ts`).
+- `styles/`: Tailwind v4 theme variables and high-contrast stadium scrim in `globals.css`.
+- `public/`: Optimized WebP photos (`public/images/photos/`), stadium background (`bg2.webp`), and favicon (`favicon.svg`).
+- `tests/`: Playwright end-to-end tests (`navigation.spec.ts`).
 
-## 🛠️ Local Development
+## Local Development
 
 ### Prerequisites
 
 - **Node.js:** 26+ (Active LTS, pinned in `.nvmrc`)
-- **Netlify CLI:** [Install globally](https://docs.netlify.com/cli/get-started/) for local emulation.
-  ```bash
-  npm install netlify-cli@latest -g
-  ```
 
-### Getting Started
+### Commands
 
-1. Clone the repository and navigate to the root directory.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Link your local repository to your Netlify site (ensures runtime parity):
-   ```bash
-   netlify link
-   ```
-4. Run the development server via Netlify CLI:
-   ```bash
-   netlify dev
-   ```
-   Open [http://localhost:8888](http://localhost:8888) in your browser.
-
-## 🏗️ Build & Deployment
-
-### Production Build
-To generate an optimized production build:
 ```bash
-npm run build
+npm ci               # Install locked dependencies
+npm run dev          # Start local Next.js dev server
+npm run lint         # Run ESLint (flat config + TypeScript rules)
+npx tsc --noEmit     # Type-check
+npm run test         # Run Vitest unit tests
+npm run build        # Production build
+npm run test:e2e     # Run Playwright E2E tests
 ```
 
-### Netlify Deployment
-The project is configured for seamless deployment on Netlify. 
+## Deployment
+
+Configured for Netlify via `netlify.toml`:
 - **Build Command:** `npm run build`
 - **Publish Directory:** `.next`
-- **Configuration:** Managed via `netlify.toml` for standard platform builds.
+- **Node Version:** `.nvmrc` (`26`)

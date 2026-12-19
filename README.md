@@ -26,7 +26,7 @@ A high-performance, minimalist personal portfolio built using the latest web tec
 
 ### Prerequisites
 
-- **Node.js:** 24+ (recommended for modern Action compatibility)
+- **Node.js:** 26+ (Active LTS, pinned in `.nvmrc`)
 - **Netlify CLI:** [Install globally](https://docs.netlify.com/cli/get-started/) for local emulation.
   ```bash
   npm install netlify-cli@latest -g

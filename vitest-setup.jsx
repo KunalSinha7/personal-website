@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 // Mock Next.js Image component
 vi.mock('next/image', () => ({
   __esModule: true,
-  default: ({ fill: _fill, priority: _priority, ...props }) => {
+  default: ({ fill: _fill, priority: _priority, preload: _preload, ...props }) => {
     return <img alt="" {...props} />;
   },
 }));

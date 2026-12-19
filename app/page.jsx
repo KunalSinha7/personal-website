@@ -18,7 +18,8 @@ export default function Page() {
                         alt="Kunal Sinha"
                         fill
                         className="relative z-10 rounded-full object-contain p-2 hover:scale-105 transition-transform duration-500"
-                        priority
+                        preload
+                        fetchPriority="high"
                     />
                 </div>
 

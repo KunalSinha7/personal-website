@@ -1,13 +1,24 @@
 import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
 
 const eslintConfig = [
   ...nextVitals,
+  ...nextTs,
   {
-    ignores: ['.netlify/**', 'playwright-report/**', 'test-results/**'],
+    ignores: [
+      '.netlify/**',
+      '.superpowers/**',
+      'playwright-report/**',
+      'test-results/**',
+    ],
   },
   {
     rules: {
       '@next/next/no-img-element': 'off',
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
     },
   },
 ];

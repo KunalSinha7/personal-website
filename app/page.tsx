@@ -21,8 +21,8 @@ export default function HomePage() {
 
           <div className="max-w-xl space-y-3 text-sm leading-relaxed text-[#e6e3dc]">
             <p>
-              In Boston, I lead a team of eight engineers working on International Dealer
-              Growth—from digital deal funnels to dealer analytics. Before moving here, I spent four
+              In Boston, I lead a full stack team of eight engineers working on International Dealer
+              Products — from financing funnels to dealership analytics. Before moving here, I spent four
               years at Purdue studying Computer Science and serving as President of Purdue Hackers.
             </p>
             <p className="text-[#d8d5ce]">
